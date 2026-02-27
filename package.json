@@ -1,0 +1,30 @@
+{
+  "name": "chatbot-ovy-whatsapp",
+  "version": "1.0.0",
+  "description": "Chatbot de WhatsApp para estudiantes del Colegio Padre Rafael García Herreros — Portal OVY",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "nodemon src/app.js",
+    "tunnel": "\"%LOCALAPPDATA%\\Microsoft\\WinGet\\Packages\\Ngrok.Ngrok_Microsoft.Winget.Source_8wekyb3d8bbwe\\ngrok.exe\" start --config=ngrok.yml chatbot-ovy",
+    "install-browsers": "npx playwright install chromium"
+  },
+  "dependencies": {
+    "express": "^4.18.0",
+    "playwright": "^1.40.0",
+    "groq-sdk": "^0.3.0",
+    "@upstash/redis": "^1.28.0",
+    "twilio": "^5.0.0",
+    "crypto-js": "^4.2.0",
+    "dotenv": "^16.0.0",
+    "express-rate-limit": "^7.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "author": "Colegio Padre Rafael García Herreros",
+  "license": "MIT"
+}

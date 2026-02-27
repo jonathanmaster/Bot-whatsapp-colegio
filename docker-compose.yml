@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  chatbot:
+    build: .
+    container_name: chatbot-ovy
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      # Las siguientes variables se pasan desde el .env del host
+      - TWILIO_ACCOUNT_SID=${TWILIO_ACCOUNT_SID}
+      - TWILIO_AUTH_TOKEN=${TWILIO_AUTH_TOKEN}
+      - TWILIO_WHATSAPP_FROM=${TWILIO_WHATSAPP_FROM}
+      - OVY_BASE_URL=${OVY_BASE_URL}
+      - UPSTASH_REDIS_REST_URL=${UPSTASH_REDIS_REST_URL}
+      - UPSTASH_REDIS_REST_TOKEN=${UPSTASH_REDIS_REST_TOKEN}
+      - GROQ_API_KEY=${GROQ_API_KEY}
+      - SESSION_SECRET=${SESSION_SECRET}
+      - SESSION_TTL_HOURS=${SESSION_TTL_HOURS:-8}
+      - OVY_RATE_LIMIT_PER_MIN=${OVY_RATE_LIMIT_PER_MIN:-5}
+    # Capacidades necesarias para Chromium headless
+    security_opt:
+      - seccomp:unconfined
+    shm_size: '256mb'
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
